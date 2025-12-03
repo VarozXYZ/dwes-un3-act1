@@ -1,0 +1,18 @@
+{% extends 'freddyapp/layout.html' %}
+
+{% block content %}
+        <h2>{{ animatronic.name }}</h2>
+        <p>Animal: {{ animatronic.get_animal_display }}</p>
+        <p>Build date: {{ animatronic.build_date }}</p>
+        <p>Decommissioned: {{ animatronic.decommissioned|yesno:"Yes,No" }}</p>
+        <p>Parties: 
+            {% if animatronic.parties.all %}
+                {% for party in animatronic.parties.all %}
+                    {{ party.name }}{% if not forloop.last %}, {% endif %}
+                {% endfor %}
+            {% else %}
+                None
+            {% endif %}
+        </p>
+        <a href="{% url 'animatronic_list' %}">Back</a>
+{% endblock content %}

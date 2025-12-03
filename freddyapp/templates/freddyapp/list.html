@@ -1,0 +1,23 @@
+{% extends 'freddyapp/layout.html' %}
+
+{% block content %}
+        <ul>
+            {% for animatronic in animatronics %}
+                <li>{{ animatronic.name }}</li>
+                {% if user.is_authenticated %}
+                <a href="{% url 'animatronic_view' animatronic.id %}">View</a>
+                {% endif %}
+                {% if perms.freddyapp.change_animatronic %}
+                <a href="{% url 'animatronic_edit' animatronic.id %}">Edit</a>
+                {% endif %}
+                {% if perms.freddyapp.delete_animatronic %}
+                <a href="{% url 'animatronic_delete' animatronic.id %}">Delete</a>
+                {% endif %}
+            {% empty %}
+                There are no animatronics
+            {% endfor %}
+        </ul>
+        {% if perms.freddyapp.add_animatronic %}
+        <a href="{% url 'animatronic_new' %}">New animatronic</a>
+        {% endif %}
+{% endblock content %}
